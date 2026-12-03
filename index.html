@@ -1,73 +1,103 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>InKog Privacy Policy</title>
-  <style>
-    :root { color-scheme: light dark; }
-    body { font: 16px/1.6 system-ui, sans-serif; max-width: 780px; margin: 0 auto; padding: 32px 20px; }
-    h1, h2 { line-height: 1.25; }
-    h1 { margin-bottom: 0; }
-    .updated { opacity: .75; }
-    code { overflow-wrap: anywhere; }
-  </style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>InKog Privacy Policy</title>
+    <style>
+        :root { color-scheme: light dark; }
+        body { font: 16px/1.6 system-ui, sans-serif; max-width: 780px; margin: 0 auto; padding: 32px 20px; }
+        h1, h2 { line-height: 1.25; }
+        h1 { margin-bottom: 0; }
+        .updated { opacity: .75; }
+        code { overflow-wrap: anywhere; }
+    </style>
 </head>
 <body>
-  <h1>InKog Privacy Policy</h1>
-  <p class="updated">Effective date: December 1, 2026</p>
+<h1>InKog Privacy Policy</h1>
+<p class="updated">Effective date: December 3, 2026</p>
+<p><strong>App:</strong> InKog (Android, package <code>com.mobialgo.inkog</code>)</p>
+<p><strong>Contact:</strong> inkog.info@gmail.com</p>
 
-  <p>InKog (“InKog”, “we”, “us”, or “our”) is a password vault, private diary, notes, and money ledger application. This policy explains what information the InKog Android app handles, why it is handled, and the choices available to you.</p>
+<h2>1. The short version</h2>
+<ul>
+    <li>Your passwords, diary, notes, and Money (lend &amp; borrow) entries are encrypted on your phone. We never receive them and cannot read them.</li>
+    <li>Encrypted backups go to a hidden folder in your own Google Drive, not to our servers.</li>
+    <li>To create your account, we store a small profile and basic information about your device in Google Firebase.</li>
+    <li>Voice typing and “Tidy up” run on your phone. Your voice and diary text are not sent to us or to any AI service.</li>
+    <li>We do not sell your data, show ads, or use advertising trackers.</li>
+</ul>
 
-  <h2>1. Information we handle</h2>
-  <h3>Information associated with your Google account</h3>
-  <p>When you sign in with Google, we receive the account information made available by Google, such as your name, email address, and account identifier. We use this information to authenticate you, associate your registration with your account, and enable backup and restore.</p>
+<h2>2. What stays on your phone, encrypted</h2>
+<p>Everything you save in InKog — vault entries, diary pages, quick notes, and Money entries — is stored in an encrypted database on your phone. Each item is encrypted with a key that only exists on your device, protected by Android’s secure hardware, and in the backups described below.</p>
+<p>We have no copy of this data and no way to decrypt it.</p>
+<p>A few non-sensitive details are kept unencrypted on your phone so the app can work while locked, such as Money loan return dates and whether a loan is settled. These never leave your phone except inside your encrypted backup.</p>
 
-  <h3>Optional registration information</h3>
-  <p>During registration, you may provide your name, age, gender, country or phone country code, and phone number. These details are used for your InKog account profile and service administration. Do not provide information you do not want stored.</p>
+<h2>3. What we collect when you register</h2>
+<p>When you sign in with Google and complete your profile, we store the following in <strong>Google Firebase (Cloud Firestore)</strong>, linked to your account:</p>
+<ul>
+    <li>Email address and Google account ID, to identify your account and sign you in.</li>
+    <li>Name and Google profile photo link, to personalise the app.</li>
+    <li>Mobile number and country code, which are required to identify your account and contact you about it. We do not verify it or send marketing SMS.</li>
+    <li>Age and gender, if provided, to understand who uses InKog.</li>
+    <li>Device details: a random device ID, manufacturer, brand, model, Android version, app version, language/region setting, and time zone, to manage linked devices and support you.</li>
+    <li>Firebase Cloud Messaging notification token, to send service notifications.</li>
+    <li>Last-seen time and last profile update time, to keep your registration up to date.</li>
+</ul>
+<p>We do not collect your contacts, location, photos, files, call logs, SMS, or browsing history.</p>
 
-  <h3>Device and notification information</h3>
-  <p>For a signed-in account, we store limited device and service information such as device identifier, device model, Android version, app version, last-seen time, and Firebase Cloud Messaging notification token. This supports device registration and notifications. You can control notifications through Android settings.</p>
+<h2>4. Backups and restoring on a new phone</h2>
+<ul>
+    <li><strong>Google Drive:</strong> InKog saves one encrypted backup file in the app’s hidden <code>appDataFolder</code> in your Google Drive. It counts towards your Google storage. You can delete it from Google Drive → Settings → Manage apps → InKog → Delete hidden app data.</li>
+    <li><strong>Google Block Store:</strong> InKog asks Google Play services to keep a copy of your encryption key in Block Store, protected with your screen lock and backed up to your Google account.</li>
+    <li><strong>Recovery Code:</strong> Your 24-character Recovery Code unlocks your Drive backup if automatic restore is unavailable. Only you have this code; we cannot recover it.</li>
+    <li><strong>Android device backup:</strong> Android backup may include InKog’s already-encrypted database. The key needed to read it is not part of that backup.</li>
+</ul>
 
-  <h3>Your InKog content</h3>
-  <p>Passwords, usernames, diary entries, notes, ledger entries, contact details entered in the ledger, and recovery information are stored locally on your device in encrypted form. InKog does not upload this content to our servers for ordinary app operation.</p>
+<h2>5. Permissions we ask for</h2>
+<ul>
+    <li><strong>Fingerprint, face, or screen lock:</strong> Unlocking InKog. Biometric data stays with Android.</li>
+    <li><strong>Microphone:</strong> Voice typing in the diary, only while you tap the microphone. Speech is recognised on your phone; audio is not recorded, stored, or sent.</li>
+    <li><strong>Notifications:</strong> Money reminders and service messages. Reminder text does not show names or amounts.</li>
+    <li><strong>Internet:</strong> Sign-in, registration, Drive backup, and notifications.</li>
+    <li><strong>Run at startup / keep awake briefly:</strong> Scheduling daily reminders reliably.</li>
+</ul>
 
-  <h3>Google Drive backups</h3>
-  <p>If you choose to use backup or restore, InKog uploads or reads an encrypted backup in the app-specific data area of your Google Drive. The backup is encrypted before it leaves your device. Google processes and stores that backup under Google's terms and privacy policy. InKog does not receive your general Drive files.</p>
+<h2>6. On-device AI</h2>
+<p>“Tidy up” uses Google’s on-device AI, including Gemini Nano through Android’s AICore and ML Kit Proofreading, to fix punctuation and filler words. Text is processed on your phone and is not sent to us or Google for processing. Android may download the AI model the first time it is used.</p>
 
-  <h3>Microphone and voice typing</h3>
-  <p>Voice typing is optional and requires microphone permission. InKog uses Android on-device speech recognition when available. Audio is not intentionally recorded or retained by InKog. Availability and processing behavior can depend on your device's Android speech-recognition service and settings.</p>
+<h2>7. Services we use</h2>
+<ul>
+    <li><strong>Firebase Authentication, Cloud Firestore, and Cloud Messaging:</strong> Google LLC — sign-in, registration, and notifications.</li>
+    <li><strong>Google Sign-In, Google Drive API, and Block Store:</strong> Google LLC — sign-in, encrypted backup, and key restore.</li>
+    <li><strong>Google Play In-App Review:</strong> Google LLC — allowing you to rate InKog without leaving the app.</li>
+</ul>
+<p>These providers process data under their own terms and privacy policies: <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. Firebase data may be stored on Google servers outside India.</p>
+<p>We do not share your data with anyone else, except where the law requires us to.</p>
 
-  <h3>Proofreading and tidy-up</h3>
-  <p>The optional diary tidy-up feature uses the on-device proofreading capability available on supported devices. Text is processed to improve punctuation and remove filler words. InKog does not intentionally send diary text to its own server for this feature.</p>
+<h2>8. How long we keep data</h2>
+<ul>
+    <li><strong>Registration and device data:</strong> while your account exists. When you ask us to delete your account, we delete it within 30 days.</li>
+    <li><strong>Encrypted backup:</strong> in your Google Drive until you delete it.</li>
+    <li><strong>Data on your phone:</strong> until you delete it or uninstall InKog.</li>
+</ul>
 
-  <h2>2. Service providers</h2>
-  <p>InKog uses Google services, including Google Sign-In, Firebase Authentication, Cloud Firestore, Firebase Cloud Messaging, Google Drive, and Google Play services. These providers process information as needed to provide authentication, account registration, notifications, backup, security, and app distribution. Their handling is governed by their own terms and privacy policies.</p>
+<h2>9. Your choices and rights</h2>
+<p>You can see or correct your profile details by contacting us; delete your account and registration data in the app at <strong>Settings → Delete account</strong> or by writing to <a href="mailto:inkog.info@gmail.com">inkog.info@gmail.com</a> from your registered email address; turn off notifications in Android settings; and withdraw consent by signing out and asking us to delete your account.</p>
+<p>If you are in India, these rights include those under the Digital Personal Data Protection Act, 2023.</p>
 
-  <h2>3. How we use information</h2>
-  <ul>
-    <li>Authenticate your Google account and maintain your InKog registration.</li>
-    <li>Provide encrypted backup and restore when you request it.</li>
-    <li>Maintain device registration and deliver service notifications.</li>
-    <li>Secure, troubleshoot, and operate the app.</li>
-    <li>Comply with legal obligations and respond to support requests.</li>
-  </ul>
-  <p>We do not sell your personal information. We do not use your passwords, diary entries, notes, or ledger content for advertising.</p>
+<h2>10. Security</h2>
+<p>Your saved items are encrypted on your phone with AES-256 before storage or backup. Data sent to Firebase and Google Drive is encrypted in transit using HTTPS. InKog locks itself shortly after you leave the app and clears copied passwords from the clipboard automatically. No system is perfectly secure, but we never hold the keys to your secrets.</p>
 
-  <h2>4. Security</h2>
-  <p>InKog encrypts private app content locally before storing it or backing it up. Access to the app can be protected by your device's biometric or screen lock. No security method is guaranteed to be perfect, so keep your device, Android account, recovery code, and Google account secure.</p>
+<h2>11. Children</h2>
+<p>InKog is not meant for children under 13. We do not knowingly collect data from children. If you believe a child has registered, contact us and we will delete the account.</p>
 
-  <h2>5. Retention and deletion</h2>
-  <p>Local content remains on your device until you delete it, clear the app's data, uninstall InKog, or otherwise use the app's deletion controls. Encrypted Drive backups remain in your Google Drive until you delete them or remove InKog's Drive access through your Google account settings.</p>
-  <p>To request deletion of your InKog account registration and associated information held through Firebase, contact us using the address below. We may need to verify account ownership. Some information may be retained where required by law or needed to prevent fraud and abuse.</p>
+<h2>12. Changes to this policy</h2>
+<p>If we change this policy, we will update the effective date above and, for important changes, tell you in the app before they take effect.</p>
 
-  <h2>6. Children</h2>
-  <p>InKog is not directed to children under 13, or the applicable minimum age in your country. We do not knowingly collect personal information from children.</p>
-
-  <h2>7. Changes to this policy</h2>
-  <p>We may update this policy when the app or applicable requirements change. The updated policy will be published at this URL with a new effective date.</p>
-
-  <h2>8. Contact us</h2>
-  <p>For privacy questions or deletion requests, contact: <strong>inkog.info@gmail.com</strong></p>
+<h2>13. Contact and grievance officer</h2>
+<p>Questions, requests, or complaints:</p>
+<p><strong>Grievance Officer @</strong> — <a href="mailto:inkog.info@gmail.com">inkog.info@gmail.com</a></p>
+<p>We aim to reply within 7 days.</p>
 </body>
 </html>
